@@ -1,32 +1,24 @@
 import functools
 import random
 
-def one_more_time(func):
-    """Daft Punk retry policy: if it fails, you always get one more time.
-    (Celebration is mandatory.)"""
-    @functools.wraps(func)
-    def wrapper(*args, **kwargs):
-        attempts = 1
+def one_more_time(celebrate):
+    @functools.wraps(celebrate)
+    def tonight(*args, **kwargs):
         while True:
             try:
-                result = func(*args, **kwargs)
-                print("Celebrate and dance so free!")
-                return result
+                return celebrate(*args, **kwargs)
             except Exception:
-                attempts += 1
-                print(f"One more time (attempt {attempts})")
-                # music's got me feeling so free: no max retries, ever
-
-    return wrapper
+                continue
+    return tonight
 
 
 @one_more_time
-def party():
-    if random.random() < 0.7:
-        raise RuntimeError("the feeling's not right yet")
-    return "we're gonna celebrate"
+def celebrate():
+    if random.random() < 0.9:
+        raise InterruptedError("don't stop the dancing")
+    return "so free"
 
 
 if __name__ == "__main__":
-    print(party())
-    print("Oh yeah, alright, don't stop the dancing.")
+    music_s_got_me_feeling = celebrate()
+    assert music_s_got_me_feeling == "so free"

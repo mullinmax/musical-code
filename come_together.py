@@ -2,21 +2,20 @@ import threading
 import time
 import random
 
-# He got joo-joo eyeball, he one holy roller...
-freaks = ["old flat top", "joo joo eyeball", "monkey finger", "spinal cracker"]
+def do_what_he_please():
+    time.sleep(random.random())
 
-def do_what_he_please(who):
-    time.sleep(random.uniform(0.1, 0.5))  # he just do what he please
-    print(f"{who}: got to be a joker, he just do what he please")
+old_flat_top = threading.Thread(target=do_what_he_please)
+joo_joo_eyeball = threading.Thread(target=do_what_he_please)
+monkey_finger = threading.Thread(target=do_what_he_please)
+spinal_cracker = threading.Thread(target=do_what_he_please)
 
 if __name__ == "__main__":
     me = threading.current_thread()
-    band = [threading.Thread(target=do_what_he_please, args=(f,)) for f in freaks]
+    everybody = [old_flat_top, joo_joo_eyeball, monkey_finger, spinal_cracker]
 
-    for member in band:
-        member.start()  # everyone off doing their own thing
+    for one_and_one_and_one in everybody:
+        one_and_one_and_one.start()
 
-    print("Come together...")
-    for member in band:
-        member.join()   # ...right now
-    print(f"...over {me.name}")  # over me
+    for one_and_one_and_one in everybody:
+        one_and_one_and_one.join()  # right now

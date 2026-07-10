@@ -1,17 +1,12 @@
-# Tommy and Gina, halfway there by Zeno's paradox.
-# Each step covers half the remaining distance, so mathematically
-# they are *always* halfway there -- only float precision saves them.
+tommy_and_gina = 0.0
+there = 1.0
 
-distance_to_go = 1.0
-steps = 0
+def prayer(position):
+    return position + (there - position) / 2
 
-while distance_to_go > 0:
-    distance_to_go /= 2          # take my hand, we'll make it I swear
-    steps += 1
-    print("Woah, we're halfway there")
-    print("Woah, livin' on a prayer")
-    if distance_to_go + 1.0 == 1.0:  # denormal territory: close enough for love
-        distance_to_go = 0.0
+while tommy_and_gina < there:
+    tommy_and_gina = prayer(tommy_and_gina)
+    halfway_there = True
 
-print(f"\nMade it -- but only because IEEE 754 gave up after {steps} halvings.")
-print("It doesn't make a difference if we make it or not.")
+# whether we make it or not
+assert tommy_and_gina == there or halfway_there
